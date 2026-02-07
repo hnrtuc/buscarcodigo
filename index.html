@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escaner de Precios</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <!-- Scripts (CDN) -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>Scanner Pro</h1>
+            <button id="reset-btn" class="icon-btn" aria-label="Ajustes">⚙️</button>
+        </header>
+
+        <!-- View: Init / Welcome -->
+        <section id="view-init" class="view active">
+            <div class="card glass">
+                <h2>Bienvenido</h2>
+                <p>Para comenzar, necesitas cargar tu lista de precios.</p>
+                <button id="go-to-upload-btn" class="btn primary">Cargar Lista (.xlsx)</button>
+            </div>
+        </section>
+
+        <!-- View: Upload & Map -->
+        <section id="view-upload" class="view hidden">
+            <div class="card glass">
+                <h2>Configuración</h2>
+                
+                <div class="upload-area" id="drop-zone">
+                    <p>Toca para seleccionar o arrastra tu archivo Excel aquí</p>
+                    <input type="file" id="file-input" accept=".xlsx, .xls" />
+                </div>
+
+                <div id="mapping-config" class="hidden">
+                    <h3>Mapa de Columnas</h3>
+                    <p class="hint">Selecciona qué columna corresponde a cada dato.</p>
+                    
+                    <div class="form-group">
+                        <label>Código de Barras</label>
+                        <select id="col-code"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción</label>
+                        <select id="col-desc"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Precio</label>
+                        <select id="col-price"></select>
+                    </div>
+                    
+                    <button id="save-mapping-btn" class="btn success">Guardar y Continuar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- View: Scanner -->
+        <section id="view-scanner" class="view hidden">            
+            <div class="controls">
+                 <div class="manual-input">
+                    <input type="text" id="manual-code" placeholder="Ingresa código manual..." />
+                    <button id="manual-search-btn" class="btn icon-only">🔍</button>
+                 </div>
+            </div>
+
+            <div id="cart-container" class="card glass">
+                <h2>Carrito de Compras</h2>
+                <div id="cart-items">
+                    <!-- Cart items will be rendered here by JavaScript -->
+                    <p class="empty-cart-message">No hay productos en el carrito.</p>
+                </div>
+                <div class="cart-summary">
+                    <span>Total:</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+                <button id="clear-cart-btn" class="btn secondary">Vaciar Carrito</button>
+            </div>
+        </section>
+
+
+        
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js').then(registration => {
+                    console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                }, err => {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

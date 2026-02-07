@@ -1,0 +1,17 @@
+¡Excelente pregunta! Sí, esa es una de las grandes ventajas de una PWA como la que acabamos de crear:
+
+1.  **¿Se puede usar en todo momento en el celular?**
+    Una vez que la "instales" en tu celular (añadiéndola a la pantalla de inicio), podrás abrirla como cualquier otra aplicación. Estará disponible en tu lista de apps o en tu pantalla de inicio y se ejecutará a pantalla completa, sin la barra de direcciones del navegador.
+
+2.  **¿Si estoy en otras redes Wi-Fi funciona?**
+    ¡Sí! Y no solo en otras redes Wi-Fi, sino que **también funcionará sin conexión a internet (offline)**. Esto es gracias al `service-worker` que creamos. El service worker se encarga de guardar en caché todos los archivos esenciales de la aplicación (HTML, CSS, JavaScript, manifest, ícono, e incluso las librerías de SheetJS y la fuente de Google que usamos).
+
+    Esto significa que:
+    *   Si no tienes conexión a internet, la aplicación **seguirá funcionando** con los datos que ya ha descargado y guardado en caché.
+    *   Si cambias de red Wi-Fi o usas datos móviles, la aplicación seguirá operativa.
+
+    **La única situación en la que necesitarías conexión a internet sería:**
+    *   Si tienes que **cargar un nuevo archivo Excel**. Esa operación requiere acceso a los datos del archivo, que no están en el caché de la PWA.
+    *   Si actualizamos la aplicación y necesitas descargar la nueva versión.
+
+En resumen, una vez que la PWA está instalada en tu celular, te ofrecerá una experiencia muy cercana a la de una aplicación nativa, con la ventaja de poder funcionar incluso sin conexión a la red para sus funcionalidades principales.
